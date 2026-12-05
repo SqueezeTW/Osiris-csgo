@@ -557,6 +557,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <LinkIncremental>false</LinkIncremental>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>shell32.lib;ole32.lib;ntdll.lib;d3d9.lib;</AdditionalDependencies>
       <EntryPointSymbol>DllEntryPoint</EntryPointSymbol>
@@ -599,6 +600,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <LinkIncremental>false</LinkIncremental>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>false</GenerateDebugInformation>
