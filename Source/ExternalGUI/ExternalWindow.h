@@ -56,6 +56,7 @@ private:
     void renderMainMenu();
     void renderAimbotTab();
     void renderTriggerbotTab();
+    void renderMovementRecorderTab();
     void renderVisualsTab();
     void renderMiscTab();
     void renderConfigTab();

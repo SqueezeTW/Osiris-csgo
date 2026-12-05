@@ -5,6 +5,7 @@ target_sources(OsirisOBJ PRIVATE
   EnginePrediction.cpp
   Glow.cpp
   Misc.cpp
+  MovementRecorder.cpp
   Sound.cpp
   StreamProofESP.cpp
   Triggerbot.cpp

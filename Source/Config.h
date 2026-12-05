@@ -83,6 +83,14 @@ public:
     std::array<Triggerbot, 40> triggerbot;
     KeyBind triggerbotHoldKey;
 
+    struct MovementRecording {
+        std::string name;
+        KeyBind playbackKey;
+        std::vector<std::vector<int>> frames; // serialized frame data
+    };
+    std::vector<MovementRecording> movementRecordings;
+    KeyBind movementRecorderRecordKey;
+
     struct StreamProofESP {
         // KeyBindToggle toggleKey;  // REMOVED
         // KeyBind holdKey;  // REMOVED

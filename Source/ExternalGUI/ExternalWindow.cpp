@@ -259,6 +259,11 @@ void ExternalWindow::renderMainMenu()
             ImGui::EndTabItem();
         }
 
+        if (ImGui::BeginTabItem("Movement Recorder")) {
+            renderMovementRecorderTab();
+            ImGui::EndTabItem();
+        }
+
         if (ImGui::BeginTabItem("Visuals")) {
             renderVisualsTab();
             ImGui::EndTabItem();
@@ -709,4 +714,112 @@ LRESULT CALLBACK ExternalWindow::WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPA
     }
     
     return DefWindowProcW(hWnd, msg, wParam, lParam);
+}
+
+void ExternalWindow::renderMovementRecorderTab()
+{
+    ImGui::Text("MOVEMENT RECORDER (TAS)");
+    ImGui::Separator();
+    
+    if (!g_GlobalContext || !g_GlobalContext->config.has_value()) {
+        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Config not initialized!");
+        return;
+    }
+    
+    auto& config = g_GlobalContext->config.value();
+    
+    // Record key bind
+    ImGui::Text("Record Key:");
+    ImGui::SameLine();
+    {
+        static KeyBind* currentBinding = nullptr;
+        KeyBind& kb = config.movementRecorderRecordKey;
+        const bool isBinding = (currentBinding == &kb);
+        
+        if (isBinding) {
+            ImGui::Button("[ Press key... ]", ImVec2(130, 0));
+            if (kb.setToPressedKey()) {
+                currentBinding = nullptr;
+            }
+        } else {
+            std::string label = kb.toString();
+            if (label.empty()) label = "None";
+            if (ImGui::Button(label.c_str(), ImVec2(130, 0))) {
+                currentBinding = &kb;
+            }
+        }
+    }
+    
+    ImGui::SameLine();
+    ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "Press to start/stop recording");
+    
+    ImGui::Separator();
+    ImGui::Text("Recordings:");
+    ImGui::Separator();
+    
+    // List recordings
+    auto& recordings = config.movementRecordings;
+    
+    static int toDelete = -1;
+    
+    for (size_t i = 0; i < recordings.size(); ++i) {
+        auto& rec = recordings[i];
+        
+        ImGui::PushID(static_cast<int>(i));
+        
+        // Name field (editable)
+        char nameBuf[128];
+        strncpy_s(nameBuf, rec.name.c_str(), sizeof(nameBuf) - 1);
+        nameBuf[sizeof(nameBuf) - 1] = '\0';
+        
+        ImGui::SetNextItemWidth(200);
+        if (ImGui::InputText("##name", nameBuf, sizeof(nameBuf))) {
+            rec.name = nameBuf;
+        }
+        
+        ImGui::SameLine();
+        
+        // Bind button
+        static KeyBind* currentBinding = nullptr;
+        KeyBind& kb = rec.playbackKey;
+        const bool isBinding = (currentBinding == &kb);
+        
+        if (isBinding) {
+            ImGui::Button("[ Press key... ]", ImVec2(100, 0));
+            if (kb.setToPressedKey()) {
+                currentBinding = nullptr;
+            }
+        } else {
+            std::string label = kb.toString();
+            if (label.empty()) label = "Bind";
+            if (ImGui::Button(label.c_str(), ImVec2(100, 0))) {
+                currentBinding = &kb;
+            }
+        }
+        
+        ImGui::SameLine();
+        
+        // Delete button
+        if (ImGui::Button("X", ImVec2(30, 0))) {
+            toDelete = static_cast<int>(i);
+        }
+        
+        ImGui::SameLine();
+        ImGui::Text("(%zu frames)", rec.frames.size());
+        
+        ImGui::PopID();
+    }
+    
+    // Delete after iteration
+    if (toDelete >= 0 && toDelete < static_cast<int>(recordings.size())) {
+        recordings.erase(recordings.begin() + toDelete);
+        toDelete = -1;
+    }
+    
+    if (recordings.empty()) {
+        ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "No recordings yet. Press Record key in-game.");
+    }
+    
+    ImGui::Separator();
+    ImGui::TextWrapped("How to use: Bind a record key, press it in-game to start recording your movement. Press again to stop and save. Each recording can be played back with its own bind key.");
 }

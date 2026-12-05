@@ -5,6 +5,7 @@
 #include "../Hacks/EnginePrediction.h"
 #include "../Hacks/Misc.h"
 #include "../Hacks/Triggerbot.h"
+#include "../Hacks/MovementRecorder.h"
 #include <Interfaces/EngineInterfaces.h>
 #include <CSGO/LocalPlayer.h>
 #include <CSGO/UserCmd.h>
@@ -63,6 +64,8 @@ bool FASTCALL_CONV ClientModeHooks::createMove(FASTCALL_THIS(csgo::ClientMode* t
     features.aimbot.run(features.misc, g_GlobalContext->getEngineInterfaces(), ClientInterfaces{ retSpoofGadgets->client, *g_GlobalContext->clientInterfaces }, g_GlobalContext->getOtherInterfaces(), config, *g_GlobalContext->memory, cmd);
     Triggerbot::updateInput(config);
     Triggerbot::run(g_GlobalContext->getEngineInterfaces().engineTrace(), g_GlobalContext->getOtherInterfaces(), *g_GlobalContext->memory, config, cmd);
+    MovementRecorder::updateInput(config);
+    MovementRecorder::run(config, cmd);
     features.backtrack.run(ClientInterfaces{ retSpoofGadgets->client, *g_GlobalContext->clientInterfaces }, g_GlobalContext->getEngineInterfaces(), g_GlobalContext->getOtherInterfaces(), *g_GlobalContext->memory, cmd);
     features.misc.edgejump(cmd);
     features.misc.moonwalk(cmd);

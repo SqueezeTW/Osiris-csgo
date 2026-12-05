@@ -127,6 +127,7 @@
     <ClCompile Include="Hacks\Sound.cpp" />
     <ClCompile Include="Hacks\StreamProofESP.cpp" />
     <ClCompile Include="Hacks\Triggerbot.cpp" />
+    <ClCompile Include="Hacks\MovementRecorder.cpp" />
     <ClCompile Include="Hacks\Visuals.cpp" />
     <ClCompile Include="Helpers.cpp" />
     <ClCompile Include="Helpers\KeyValuesFactory.cpp" />
@@ -317,6 +318,7 @@
     <ClInclude Include="Hacks\Sound.h" />
     <ClInclude Include="Hacks\StreamProofESP.h" />
     <ClInclude Include="Hacks\Triggerbot.h" />
+    <ClInclude Include="Hacks\MovementRecorder.h" />
     <ClInclude Include="Hacks\Visuals.h" />
     <ClInclude Include="Hacks\Visuals\BulletTracers.h" />
     <ClInclude Include="Hacks\Visuals\ColorCorrection.h" />
