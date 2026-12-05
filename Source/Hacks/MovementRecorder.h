@@ -12,8 +12,8 @@ namespace MovementRecorder
         int buttons;
         float forwardmove;
         float sidemove;
-        short mousedx;
-        short mousedy;
+        float viewangleX;  // pitch
+        float viewangleY;  // yaw
     };
 
     void updateInput(Config& config) noexcept;

@@ -65,7 +65,6 @@ bool FASTCALL_CONV ClientModeHooks::createMove(FASTCALL_THIS(csgo::ClientMode* t
     Triggerbot::updateInput(config);
     Triggerbot::run(g_GlobalContext->getEngineInterfaces().engineTrace(), g_GlobalContext->getOtherInterfaces(), *g_GlobalContext->memory, config, cmd);
     MovementRecorder::updateInput(config);
-    MovementRecorder::run(config, cmd);
     features.backtrack.run(ClientInterfaces{ retSpoofGadgets->client, *g_GlobalContext->clientInterfaces }, g_GlobalContext->getEngineInterfaces(), g_GlobalContext->getOtherInterfaces(), *g_GlobalContext->memory, cmd);
     features.misc.edgejump(cmd);
     features.misc.moonwalk(cmd);
@@ -85,6 +84,11 @@ bool FASTCALL_CONV ClientModeHooks::createMove(FASTCALL_THIS(csgo::ClientMode* t
     cmd->viewangles.z = 0.0f;
     cmd->forwardmove = std::clamp(cmd->forwardmove, -450.0f, 450.0f);
     cmd->sidemove = std::clamp(cmd->sidemove, -450.0f, 450.0f);
+
+    // Run movement recorder AFTER angle processing so playback angles
+    // bypass the delta-clamp and go directly into the final cmd.
+    // Recording also captures the final processed angles here.
+    MovementRecorder::run(config, cmd);
 
     previousViewAngles = cmd->viewangles;
 
